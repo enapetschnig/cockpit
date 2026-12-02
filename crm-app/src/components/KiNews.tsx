@@ -1,14 +1,14 @@
 /**
  * KI-News (02.12.2026, Christoph: „wichtigste KI-News … nur die offiziellen von Claude, ganz wenig anzeigen, weil ich
- * nicht mehr auf X gehen möchte“). Eine leise Zeile unten auf der Heute-Seite; antippen zeigt die letzten Meldungen.
- * Befüllt wird crm.ki_news alle 3 Std. vom Cockpit (/api/ki-news, Quelle anthropic.com/news). Nichts Neues → nichts da.
+ * nicht mehr auf X gehen möchte“; danach auch OpenAI/Google). Nur was die KI beim Abholen als wichtig markiert hat. Eine leise Zeile unten auf der Heute-Seite; antippen zeigt die letzten Meldungen.
+ * Befüllt wird crm.ki_news alle 3 Std. vom Cockpit (/api/ki-news: Anthropic, OpenAI, Google). Nichts Neues → nichts da.
  */
 import { useEffect, useState } from 'react';
 import { ChevronDown, Sparkles } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { fmtDate } from '@/types/billing';
 
-type News = { url: string; titel: string; satz: string | null; datum: string };
+type News = { url: string; quelle: string; titel: string; satz: string | null; datum: string };
 const db = supabase as any;
 
 export function KiNews() {
@@ -17,12 +17,12 @@ export function KiNews() {
 
   useEffect(() => {
     const ab = new Date(Date.now() - 14 * 86_400_000).toISOString().slice(0, 10);
-    db.from('ki_news').select('url,titel,satz,datum').gte('datum', ab).order('datum', { ascending: false }).limit(5)
+    db.from('ki_news').select('url,quelle,titel,satz,datum').eq('wichtig', true).gte('datum', ab).order('datum', { ascending: false }).limit(5)
       .then(({ data }: { data: News[] | null }) => setNews(data || []));
   }, []);
 
   if (!news.length) return null;
-  const text = (n: News) => n.satz || n.titel;
+  const text = (n: News) => `${n.quelle === 'anthropic' ? 'Anthropic' : n.quelle}: ${n.satz || n.titel}`;
 
   return (
     <section className="px-1 text-xs text-muted-foreground">
