@@ -7,6 +7,7 @@
 import { ReactNode, useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { AppNav } from '@/components/AppNav';
+import { KiNews } from '@/components/KiNews';
 import { Card } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
 import { useOpenInvoices } from '@/hooks/useOpenInvoices';
@@ -273,6 +274,8 @@ export default function HeutePage() {
             })}
           </Gruppe>
         )}
+
+        <KiNews />
 
         {daten.fehler && <p className="text-xs text-muted-foreground px-1">Nicht alles konnte geladen werden – Seite neu laden.</p>}
       </main>

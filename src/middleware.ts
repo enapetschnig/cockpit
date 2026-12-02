@@ -52,6 +52,9 @@ export async function middleware(req: NextRequest) {
   // Gmail-Abruf (Vercel-Cron): nur der GET-Lauf, die Route prüft den CRON_SECRET genauso selbst.
   if (pathname === "/api/gmail/sync" && req.method === "GET") return NextResponse.next();
 
+  // KI-News für die Heute-Seite (Vercel-Cron): prüft den CRON_SECRET genauso selbst.
+  if (pathname === "/api/ki-news" && req.method === "GET") return NextResponse.next();
+
   // Telegram-Webhook ist öffentlich (durch eigenen Secret-Token abgesichert)
   if (pathname === "/api/telegram/webhook") return NextResponse.next();
 
