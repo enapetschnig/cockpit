@@ -1,7 +1,7 @@
 # Haus & Umbau (crm-app `/haus`, seit 02.12.2026)
 
 Wo: Mehr → Privat → „Haus & Umbau“. Privat, hat mit der Firma nichts zu tun; nur der Inhaber sieht es.
-Code: `crm-app/src/pages/HausPage.tsx`, Tabelle `crm.haus_posten`
+Code: `crm-app/src/pages/HausPage.tsx` (gegliedert nach Zweck = Spalte `kategorie`), Tabelle `crm.haus_posten`
 (`crm-app/supabase/migrations/20261202120000_haus_posten.sql`, enthält auch die Startdaten).
 
 ## Woher die Posten kommen (`quelle`)
