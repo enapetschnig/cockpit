@@ -22,7 +22,7 @@ import { useOpenInvoices } from '@/hooks/useOpenInvoices';
 import {
   Zap, LayoutGrid, Wallet, FileText, Receipt, Users, MessageSquare,
   MoreHorizontal, BarChart3, BookOpen, Archive, Package, Tag, Settings,
-  ExternalLink, LogOut, TrendingUp, Megaphone, FileSignature, Wrench, Mic, FileWarning, Sun, Bot, LineChart, QrCode, Target,
+  ExternalLink, LogOut, TrendingUp, Megaphone, FileSignature, Wrench, Mic, FileWarning, Sun, Bot, LineChart, QrCode, Target, Home,
 } from 'lucide-react';
 
 const HAUPT = [
@@ -58,6 +58,9 @@ const MEHR: { titel: string; eintraege: { to: string; label: string; icon: typeo
     { to: '/kassabuch', label: 'Kassabuch', icon: BookOpen },
     { to: '/archiv', label: 'Archiv', icon: Archive },
     { to: '/export', label: 'Export für den Steuerberater', icon: Package },
+  ] },
+  { titel: 'Privat', eintraege: [
+    { to: '/haus', label: 'Haus & Umbau', icon: Home },
   ] },
   { titel: 'Einstellungen', eintraege: [
     { to: '/firma', label: 'Firmendaten', icon: Settings },

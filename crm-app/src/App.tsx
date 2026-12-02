@@ -22,6 +22,7 @@ import BelegEditor from "./pages/BelegEditor";
 import KundenPage from "./pages/KundenPage";
 import KassabuchPage from "./pages/KassabuchPage";
 const LiquiditaetPage = lazy(() => import("./pages/LiquiditaetPage"));
+const HausPage = lazy(() => import("./pages/HausPage"));
 import ArchivPage from "./pages/ArchivPage";
 import FirmaPage from "./pages/FirmaPage";
 import WuenschePage from './pages/WuenschePage';
@@ -156,6 +157,7 @@ const App = () => (
           <Route path="/kunden" element={<ProtectedRoute><KundenPage /></ProtectedRoute>} />
           <Route path="/kassabuch" element={<ProtectedRoute><KassabuchPage /></ProtectedRoute>} />
           <Route path="/liquiditaet" element={<ProtectedRoute><Suspense fallback={null}><LiquiditaetPage /></Suspense></ProtectedRoute>} />
+          <Route path="/haus" element={<ProtectedRoute><Suspense fallback={null}><HausPage /></Suspense></ProtectedRoute>} />
           <Route path="/archiv" element={<ProtectedRoute><ArchivPage /></ProtectedRoute>} />
           <Route path="/export" element={<ProtectedRoute><ExportPage /></ProtectedRoute>} />
           <Route path="/firma" element={<ProtectedRoute><FirmaPage /></ProtectedRoute>} />
