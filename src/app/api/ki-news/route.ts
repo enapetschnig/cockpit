@@ -78,7 +78,7 @@ async function bewerten(ki: OpenAI | null, modell: string, e: Eintrag): Promise<
       messages: [
         { role: "system", content: `Du bekommst eine offizielle Meldung eines KI-Anbieters. Antworte als JSON {"satz": string, "wichtig": boolean}.
 satz: EIN kurzer deutscher Satz (max. 110 Zeichen), sachlich, ohne Anführungszeichen, Produktnamen unverändert.
-wichtig: true nur bei wirklich großen Neuigkeiten für jemanden, der KI-Werkzeuge täglich nutzt: neues Modell, große neue Funktion/neues Produkt in ChatGPT, Claude, Gemini, Codex, Claude Code o. ä., deutliche Preis-/Tarifänderung, große Firmennachricht (Börsengang, Übernahme). false bei Kundengeschichten, Fallstudien, Webinaren, Veranstaltungen, Forschungsarbeiten, Partnerschaften, Politik, Sicherheitsberichten, Länder-Programmen.` },
+wichtig: true nur bei wirklich großen Neuigkeiten für jemanden, der KI-Werkzeuge täglich nutzt: neues Modell, große neue Funktion/neues Produkt in ChatGPT, Claude, Gemini, Codex, Claude Code o. ä., deutliche Preis-/Tarifänderung, große Firmennachricht (Börsengang, Übernahme). false bei Forschungsergebnissen und Anwendungsbeispielen eines bestehenden Modells (z. B. „GPT-6 hilft beim Protein-Design“), Kundengeschichten, Fallstudien, Webinaren, Veranstaltungen, Forschungsarbeiten, Partnerschaften, Politik, Sicherheitsberichten, Länder-Programmen.` },
         { role: "user", content: `${e.quelle}: ${e.titel}\n${e.text}` },
       ],
     });

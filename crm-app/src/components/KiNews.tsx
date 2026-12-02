@@ -17,8 +17,12 @@ export function KiNews() {
 
   useEffect(() => {
     const ab = new Date(Date.now() - 14 * 86_400_000).toISOString().slice(0, 10);
-    db.from('ki_news').select('url,quelle,titel,satz,datum').eq('wichtig', true).gte('datum', ab).order('datum', { ascending: false }).limit(5)
-      .then(({ data }: { data: News[] | null }) => setNews(data || []));
+    db.from('ki_news').select('url,quelle,titel,satz,datum').eq('wichtig', true).gte('datum', ab).order('datum', { ascending: false }).limit(12)
+      // Google meldet dasselbe oft auf zwei Blogs → je Anbieter und Tag nur eine Meldung
+      .then(({ data }: { data: News[] | null }) => {
+        const gesehen = new Set<string>();
+        setNews((data || []).filter((n) => { const k = n.quelle + n.datum; if (gesehen.has(k)) return false; gesehen.add(k); return true; }).slice(0, 5));
+      });
   }, []);
 
   if (!news.length) return null;
