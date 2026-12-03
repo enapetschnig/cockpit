@@ -57,6 +57,9 @@ export const APPS: AppInfo[] = [
   { key: 'attl', label: 'ATTL Automationstechnik Lederer', projectRef: 'obbmbczosyqlaszclnen' },
   // ET-König GmbH (Elektro + PV, Projektdokumentation/Erstaufnahme, 24.11.2026) – Repo/Vercel et-koenig.
   { key: 'et-koenig', label: 'ET-König', projectRef: 'nvwtnibmhswqinimmpqc' },
+  // Hannes Neumann GmbH / Neumann Metall, Schlosserei, Mariapfarr (03.12.2026) – Repo/Vercel/Supabase-Name neumann.
+  // Nicht verwechseln: „neumannmetall“ ist die neutrale Vorführ-Demo (Ordner vorzeigedemo) und nicht angebunden.
+  { key: 'neumann', label: 'Neumann Metall', projectRef: 'sbtqkrkpayigduzecoyd' },
 ];
 
 const BY_KEY = new Map(APPS.map((a) => [a.key, a]));

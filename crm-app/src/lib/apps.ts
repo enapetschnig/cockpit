@@ -42,6 +42,7 @@ export const APPS: AppInfo[] = [
   { key: 'massenermittlung', label: 'massenermittlung.at' },
   { key: 'attl', label: 'ATTL Automationstechnik Lederer' },
   { key: 'et-koenig', label: 'ET-König' },
+  { key: 'neumann', label: 'Neumann Metall' },
 ];
 
 export const APP_LABEL: Record<string, string> =
